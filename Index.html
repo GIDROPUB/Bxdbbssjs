@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<title>Лезвие — барбершоп с онлайн-записью</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#121212;--con:#b3b0a7;--pl:#e6e3da;--red:#d4261a;--blu:#1d3c8c;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(62px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+body{background:var(--con);color:var(--ink);font:400 17px/1.5 "IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
+body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+[hidden]{display:none!important}
+.d{font-family:"Rubik Mono One",Impact,"Arial Black",sans-serif;font-weight:400;text-transform:uppercase;line-height:.9}
+:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+.dk :focus-visible,.hd :focus-visible{outline-color:var(--pl)}
+.btn{display:inline-block;font:700 19px/1 "IBM Plex Sans Condensed",Arial,sans-serif;background:var(--red);color:var(--pl);border:3px solid var(--ink);padding:16px 22px;box-shadow:6px 6px 0 var(--ink);cursor:pointer;text-decoration:none;transition:translate .12s,box-shadow .12s;touch-action:manipulation}
+.btn:active{translate:4px 4px;box-shadow:2px 2px 0 var(--ink)}
+.dk .btn{border-color:var(--pl);box-shadow:6px 6px 0 var(--pl)}
+.dk .btn:active{box-shadow:2px 2px 0 var(--pl)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.sm{font-size:15px;padding:9px 13px;background:var(--pl);color:var(--ink);border-color:var(--pl);box-shadow:none}
+.btn.sm:active{translate:none}
+.hd{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--ink);color:var(--pl);padding-top:env(safe-area-inset-top,0px)}
+.hin{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.logo{font-size:18px;text-decoration:none}
+.hd nav{display:flex;align-items:center;gap:26px;font-weight:600}
+.hd nav a:not(.btn){display:none;text-decoration:none}
+.hd nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+#bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red);transform:scaleX(0);transform-origin:left}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:26px;padding:92px calc(clamp(34px,6vw,72px) + 16px) 32px 14px;overflow:hidden;border-bottom:4px solid var(--ink);background-image:linear-gradient(rgba(18,18,18,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(18,18,18,.08) 1px,transparent 1px);background-size:44px 44px}
+.addr{font-weight:600;max-width:20ch;margin-bottom:auto}
+.hb{display:flex;flex-direction:column;gap:28px}
+.ttl{display:block;font-size:min(calc((100vw - 84px)/2.9),34svh);line-height:.84}
+.row{display:block;white-space:nowrap}
+.ln{display:inline-block;overflow:hidden;padding:.08em 0}
+.ch{display:inline-block}
+.hs{display:grid;gap:22px;max-width:30rem}
+.hs p{font-size:19px;line-height:1.35}
+.cta{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.lnk{font-weight:700;border-bottom:3px solid var(--ink);text-decoration:none;padding-bottom:2px}
+.pole{position:absolute;top:0;right:0;bottom:0;width:clamp(34px,6vw,72px);border-left:4px solid var(--ink);overflow:hidden;background:var(--pl)}
+.pole::before{content:"";position:absolute;left:0;right:0;top:-110px;bottom:0;background:repeating-linear-gradient(45deg,var(--red) 0 18px,var(--pl) 18px 36px,var(--blu) 36px 54px,var(--pl) 54px 72px);animation:pole 1.8s linear infinite}
+@keyframes pole{to{transform:translateY(101.82px)}}
+.sec{padding:72px 14px}
+.h2{font-size:min(calc((100vw - 28px)/6.6),9rem);margin-bottom:34px}
+.slab{display:grid;border:4px solid var(--ink);background:var(--pl)}
+.cell{display:flex;flex-direction:column;gap:16px;padding-bottom:22px;border-top:4px solid var(--ink);transition:background-color .2s,color .2s}
+.cell:first-child{border-top:0}
+.cell>*:not(.strip){margin-inline:20px}
+.strip{height:18px;border-bottom:4px solid var(--ink);background:repeating-linear-gradient(45deg,var(--red) 0 12px,var(--pl) 12px 24px,var(--blu) 24px 36px,var(--pl) 36px 48px)}
+.nm{font-size:clamp(1.8rem,11vw,3rem);margin-top:6px}
+.nick{font-weight:700;font-size:20px}
+.spec{font-size:18px;line-height:1.35}
+.exp{font-weight:600;border-top:2px solid currentColor;padding-top:10px}
+.cell .btn{align-self:flex-start}
+.dk{background:var(--ink);color:var(--pl)}
+form{display:grid;gap:34px;max-width:880px}
+fieldset{border:0;min-width:0}
+legend{font-weight:700;font-size:20px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;width:100%}
+legend span{font-weight:400;font-size:16px;color:#b9b6ab}
+.opts{display:grid;gap:8px}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c7{grid-template-columns:repeat(7,1fr);gap:5px}
+.c4{grid-template-columns:repeat(4,1fr);gap:6px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;padding:8px 4px;border:2px solid var(--pl);font-weight:600;text-align:center;transition:background-color .15s,color .15s}
+.opt.row span{flex-direction:row;justify-content:space-between;padding:14px;text-align:left;font-size:18px}
+.opt b{font:400 .92rem/1 "Rubik Mono One",sans-serif;text-transform:uppercase}
+.opt small{font-size:14px;font-weight:400}
+.opt input:checked+span{background:var(--pl);color:var(--ink)}
+.opt input:disabled{cursor:not-allowed}
+.opt input:disabled+span{opacity:.35;text-decoration:line-through;border-style:dashed}
+.opt input:focus-visible+span{outline:3px solid var(--red);outline-offset:3px}
+.hint{grid-column:1/-1;color:#b9b6ab;padding:8px 0}
+.fld{display:grid;gap:10px}
+.t{font:600 18px "IBM Plex Sans Condensed",Arial,sans-serif;background:transparent;border:2px solid var(--pl);padding:15px 14px;color:var(--pl);width:100%;border-radius:0}
+.t::placeholder{color:#a19e93}
+.sum{border:2px solid var(--pl);padding:2px 16px}
+.sum div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-top:1px solid #55524a}
+.sum div:first-child{border-top:0}
+.sum dt{color:#b9b6ab}
+.sum dd{font-weight:700;text-align:right}
+.sum .pr{font:400 1.4rem/1 "Rubik Mono One",sans-serif}
+.err{color:#ff9a8c;font-weight:700;min-height:1.4em}
+.tkw{max-width:560px;display:grid;gap:26px;justify-items:start}
+.ticket{width:100%;background:var(--pl);color:var(--ink);border:4px solid var(--pl);box-shadow:inset 0 0 0 3px var(--ink);padding:26px 22px;position:relative}
+.ticket:focus{outline:none}
+.ticket h3{font-size:clamp(1.6rem,8vw,2.4rem);margin:16px 0 20px;line-height:1;overflow-wrap:anywhere}
+.ticket .tn{font-weight:700}
+.ticket dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:2px solid var(--ink)}
+.ticket dt{color:#4a4840}
+.ticket dd{font-weight:700;text-align:right}
+.ticket .note{margin-top:14px}
+.seal{position:absolute;right:16px;top:14px;border:3px solid var(--red);color:var(--red);padding:5px 9px;font:700 16px/1 "IBM Plex Sans Condensed",sans-serif;text-transform:uppercase;rotate:-10deg;background:var(--pl)}
+footer{padding:64px 14px 44px;border-top:4px solid var(--ink)}
+.fg{display:grid;gap:30px}
+footer h3{font-size:1.15rem;margin-bottom:10px}
+footer p,footer a{font-size:20px;font-weight:600}
+.fine{margin-top:44px;font-size:16px!important;font-weight:400!important}
+@media(min-width:640px){.c4{grid-template-columns:repeat(6,1fr)}.c7{gap:8px}.fld{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.hd nav a:not(.btn){display:inline}.hin{padding:0 28px}.fg{grid-template-columns:repeat(3,1fr)}footer{padding:84px 28px 52px}}
+@media(min-width:860px){.sec{padding:110px 28px}.slab{grid-template-columns:repeat(3,1fr)}.cell{border-top:0;border-left:4px solid var(--ink)}.cell:first-child{border-left:0}.nm{font-size:clamp(1.5rem,3.1vw,3.2rem)}}
+@media(min-width:900px){.hero{padding-left:28px}.hb{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+@media(hover:hover){.cell:hover{background:var(--ink);color:var(--pl)}.cell:hover .btn{border-color:var(--pl);box-shadow:6px 6px 0 var(--pl)}.opt input:not(:disabled):not(:checked):hover+span{background:var(--red)}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="hin">
+    <a class="logo d" href="#top">Лезвие 13</a>
+    <nav aria-label="Разделы"><a href="#masters">Мастера</a><a href="#contacts">Контакты</a><a class="btn sm mag" href="#book">Записаться</a></nav>
+  </div>
+  <div id="bar"></div>
+</header>
+<main id="top">
+  <section class="hero">
+    <p class="addr">Барбершоп на Заводской, 13. Каждый день с 10 до 21.</p>
+    <div class="hb">
+      <h1 class="d ttl" id="ttl">Лезвие</h1>
+      <div class="hs">
+        <p>Стрижки, бороды и бритьё опасной бритвой. Три мастера, запись онлайн за минуту.</p>
+        <div class="cta"><a class="btn mag" href="#book">Записаться онлайн</a><a class="lnk" href="#masters">Смотреть мастеров</a></div>
+      </div>
+    </div>
+    <div class="pole" aria-hidden="true"></div>
+  </section>
+
+  <section class="sec" id="masters">
+    <h2 class="d h2">Мастера</h2>
+    <div class="slab" id="slab"></div>
+  </section>
+
+  <section class="sec dk" id="book">
+    <h2 class="d h2">Запись</h2>
+    <div>
+      <form id="bf" novalidate>
+        <fieldset><legend>1. Мастер</legend><div class="opts c3" id="fm"></div></fieldset>
+        <fieldset><legend>2. Услуга</legend><div class="opts" id="fs"></div></fieldset>
+        <fieldset><legend>3. День</legend><div class="opts c7" id="fd"></div></fieldset>
+        <fieldset><legend>4. Время <span id="free"></span></legend><div class="opts c4" id="ft"></div></fieldset>
+        <fieldset><legend>5. Контакты</legend>
+          <div class="fld">
+            <input class="t" id="nm" name="name" autocomplete="name" placeholder="Имя" aria-label="Имя">
+            <input class="t" id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" aria-label="Телефон">
+          </div>
+        </fieldset>
+        <dl class="sum" aria-live="polite">
+          <div><dt>Мастер</dt><dd id="sm"></dd></div>
+          <div><dt>Услуга</dt><dd id="ss"></dd></div>
+          <div><dt>Когда</dt><dd id="sd"></dd></div>
+          <div><dt>Цена</dt><dd class="pr" id="sp"></dd></div>
+        </dl>
+        <p class="err" id="er" role="alert"></p>
+        <div><button class="btn mag" type="submit">Записаться</button></div>
+      </form>
+      <div class="tkw" id="tkw" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <div class="fg">
+    <div><h3 class="d">Адрес</h3><p>ул. Заводская, 13, вход со двора</p></div>
+    <div><h3 class="d">Часы</h3><p>Каждый день с 10:00 до 21:00</p></div>
+    <div><h3 class="d">Телефон</h3><p><a href="tel:+79000001313">+7 900 000-13-13</a></p></div>
+  </div>
+  <p class="fine">Отмена и перенос записи — по телефону, не позднее чем за 2 часа.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,g=window.gsap;
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=[
+ {id:'timur',n:'Тимур',k:'Камень',s:'Фейды, кроп и классическая стрижка.',e:'9 лет'},
+ {id:'ruslan',n:'Руслан',k:'Бритва',s:'Борода и бритьё опасной бритвой.',e:'12 лет'},
+ {id:'max',n:'Макс',k:'Хаос',s:'Длинные волосы, текстура и укладка.',e:'6 лет'}];
+const S=[
+ {id:'cut',n:'Стрижка',p:1800},{id:'beard',n:'Борода',p:1200},
+ {id:'combo',n:'Стрижка и борода',p:2800},{id:'razor',n:'Королевское бритьё',p:1600}];
+const KEY='lezvie-bookings';
+let taken=[];
+try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))taken=v}catch(e){}
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const t0=new Date();
+const days=[...Array(7)].map((_,i)=>{
+ const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i);
+ return{iso:iso(d),sh:i?d.toLocaleDateString('ru-RU',{weekday:'short'}):'сег.',n:d.getDate(),
+  l:d.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'})}});
+const slots=[];for(let h=10;h<21;h++)slots.push(pad(h)+':00',pad(h)+':30');
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0)%100};
+const st={m:null,s:null,d:null,t:null};
+function isBusy(t){
+ const k=`${st.m}|${st.d}|${t}`;
+ if(taken.includes(k)||hash(k)<34)return true;
+ if(st.d===days[0].iso){const n=new Date(),[h,m]=t.split(':').map(Number);if(h*60+m<=n.getHours()*60+n.getMinutes()+30)return true}
+ return false}
+
+/* доставка заявок: заполните CONFIG, и заявки будут приходить в Telegram (и на почту) */
+const CONFIG={9065432333:AAFiBK-yFRplVs3wUvqL9ddsQb4rf9PI4xE:'',ID: 5500960957:'',formKey:'',phone:'+7 900 000-13-13'};
+const OUT='lezvie-outbox';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const post=async(url,body)=>{
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);
+ try{
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error('http '+r.status);
+  return j;
+ }finally{clearTimeout(t)}
+};
+const channels=bk=>{
+ const c=[];
+ if(CONFIG.tgToken&&CONFIG.tgChat)c.push(async()=>{const j=await post(`https://api.telegram.org/bot${CONFIG.tgToken}/sendMessage`,{chat_id:CONFIG.tgChat,text:bk.text});if(j.ok!==true)throw new Error('tg')});
+ if(CONFIG.formKey)c.push(async()=>{const j=await post('https://api.web3forms.com/submit',{access_key:CONFIG.formKey,subject:`Лезвие: запись № ${bk.no}`,from_name:'Сайт Лезвие',message:bk.text});if(j.success!==true)throw new Error('mail')});
+ return c;
+};
+const attempt=async fn=>{for(const w of[0,1200,3000]){if(w)await sleep(w);try{await fn();return true}catch(e){}}return false};
+async function deliver(bk){
+ const ch=channels(bk);
+ if(!ch.length)return'demo';
+ return(await Promise.all(ch.map(attempt))).some(Boolean)?'sent':'failed';
+}
+const outbox=()=>{try{const v=JSON.parse(localStorage.getItem(OUT));return Array.isArray(v)?v:[]}catch(e){return[]}};
+const saveOut=a=>{try{localStorage.setItem(OUT,JSON.stringify(a))}catch(e){}};
+const dropOut=no=>saveOut(outbox().filter(x=>x.no!==no));
+let flushing=false;
+async function flush(){
+ if(flushing)return;flushing=true;
+ for(const bk of outbox()){if(await deliver(bk)==='sent')dropOut(bk.no)}
+ flushing=false;
+}
+const take=k=>{if(!taken.includes(k)){taken.push(k);try{localStorage.setItem(KEY,JSON.stringify(taken))}catch(e){}}};
+const tel=CONFIG.phone.replace(/[^\d+]/g,'');
+const dl=bk=>`<dl>${bk.rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`;
+const ok=(bk,demo)=>`<div class="ticket" tabindex="-1"><span class="seal">Принята</span><p class="tn">Заявка № ${bk.no}</p><h3 class="d">Ждём, ${esc(bk.name)}</h3>${dl(bk)}<p class="note">${demo?'Демо: заявка никуда не отправлена. Чтобы она приходила в Telegram, заполните CONFIG в коде страницы.':'Мастер подтвердит запись звонком или сообщением. Перенос или отмена — по телефону, за 2 часа.'}</p></div><button class="btn" id="again" type="button">Новая запись</button>`;
+const fail=bk=>`<div class="ticket" tabindex="-1"><span class="seal">Не ушла</span><p class="tn">Заявка № ${bk.no}</p><h3 class="d">Свяжитесь с нами</h3>${dl(bk)}<p class="note">Связь подвела. Заявка сохранена и отправится сама, как только появится интернет. Чтобы не ждать, позвоните: <a href="tel:${tel}">${esc(CONFIG.phone)}</a></p></div><button class="btn" id="retry" type="button">Отправить ещё раз</button>`;
+function show(html){
+ const w=$('#tkw');w.innerHTML=html;$('#bf').hidden=true;w.hidden=false;
+ $('#book').scrollIntoView({behavior:reduce?'auto':'smooth'});
+ $('.ticket').focus({preventScroll:true});
+ if(g&&!reduce){
+  g.from('.ticket',{scale:1.25,rotate:-4,opacity:0,duration:.6,ease:'back.out(1.6)'});
+  g.from('.seal',{scale:3,opacity:0,delay:.45,duration:.35,ease:'power4.in'});
+ }
+ if(window.ScrollTrigger)ScrollTrigger.refresh();
+}
+let last=null;
+async function send(bk){
+ const btn=$('#bf button[type=submit]');
+ if(btn.disabled)return;
+ last=bk;
+ btn.disabled=true;btn.textContent='Отправляем…';
+ const r=await deliver(bk);
+ btn.disabled=false;btn.textContent='Записаться';
+ take(bk.key);
+ dropOut(bk.no);
+ if(r==='failed')saveOut([...outbox(),bk]);
+ show(r==='failed'?fail(bk):ok(bk,r==='demo'));
+}
+$('#tkw').addEventListener('click',e=>{if(e.target.id==='retry'&&last){e.target.disabled=true;e.target.textContent='Отправляем…';send(last)}});
+addEventListener('online',flush);
+flush();
+
+/* hero title: две строки, каждая буква в маске */
+const T=$('#ttl');
+T.setAttribute('aria-label','Лезвие');
+T.innerHTML=['ЛЕЗ','ВИЕ'].map(r=>`<span class="row" aria-hidden="true">${[...r].map(c=>`<span class="ln"><span class="ch">${c}</span></span>`).join('')}</span>`).join('');
+
+/* мастера */
+$('#slab').innerHTML=M.map(m=>`<article class="cell"><div class="strip"></div><h3 class="d nm">${m.n}</h3><p class="nick">«${m.k}»</p><p class="spec">${m.s}</p><p class="exp">Стаж ${m.e}</p><button class="btn mag" type="button" data-pick="${m.id}">Выбрать мастера</button></article>`).join('');
+
+/* форма записи */
+const radio=(name,val,html,cls='')=>`<label class="opt ${cls}"><input type="radio" name="${name}" value="${val}"><span>${html}</span></label>`;
+$('#fm').innerHTML=M.map(m=>radio('m',m.id,`<b>${m.n}</b>`)).join('');
+$('#fs').innerHTML=S.map(s=>radio('s',s.id,`<em style="font-style:normal">${s.n}</em><i style="font-style:normal">${s.p} ₽</i>`,'row')).join('');
+$('#fd').innerHTML=days.map(d=>radio('d',d.iso,`<small>${d.sh}</small><b>${d.n}</b>`)).join('');
+
+function times(){
+ const box=$('#ft'),f=$('#free');
+ if(!st.m||!st.d){st.t=null;f.textContent='';box.innerHTML='<p class="hint">Выберите мастера и день, и здесь появятся свободные часы.</p>';return}
+ if(st.t&&isBusy(st.t))st.t=null;
+ let free=0;
+ box.innerHTML=slots.map(t=>{const b=isBusy(t);if(!b)free++;
+  return `<label class="opt"><input type="radio" name="t" value="${t}"${b?' disabled':''}${st.t===t?' checked':''}><span>${t}</span></label>`}).join('');
+ f.textContent=free?`свободно: ${free}`:'мест нет';
+}
+function sum(){
+ const m=M.find(x=>x.id===st.m),s=S.find(x=>x.id===st.s),d=days.find(x=>x.iso===st.d);
+ $('#sm').textContent=m?`${m.n} «${m.k}»`:'не выбран';
+ $('#ss').textContent=s?s.n:'не выбрана';
+ $('#sd').textContent=d?(st.t?`${d.l}, ${st.t}`:d.l):'не выбрано';
+ $('#sp').textContent=s?`${s.p} ₽`:'—';
+}
+$('#bf').addEventListener('change',e=>{
+ const i=e.target;if(i.type!=='radio')return;
+ st[i.name]=i.value;
+ if(i.name==='m'||i.name==='d')times();
+ sum();$('#er').textContent='';
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-pick]');if(!b)return;
+ const r=$(`#fm input[value="${b.dataset.pick}"]`);
+ r.checked=true;st.m=r.value;times();sum();
+ $('#book').scrollIntoView({behavior:reduce?'auto':'smooth'});
+});
+
+$('#bf').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('#nm').value.trim(),ph=$('#ph').value.replace(/\D/g,''),er=$('#er');
+ const miss=!st.m?'мастера':!st.s?'услугу':!st.d?'день':!st.t?'время':null;
+ if(miss){er.textContent=`Выберите ${miss}.`;return}
+ if(name.length<2){er.textContent='Укажите имя.';$('#nm').focus();return}
+ if(ph.length<10){er.textContent='Укажите телефон: минимум 10 цифр.';$('#ph').focus();return}
+ er.textContent='';
+ const m=M.find(x=>x.id===st.m),s=S.find(x=>x.id===st.s),d=days.find(x=>x.iso===st.d);
+ const bk={no:1000+Math.floor(Math.random()*9000),name,phone:$('#ph').value.trim(),key:`${st.m}|${st.d}|${st.t}`,
+  rows:[['Мастер',`${m.n} «${m.k}»`],['Услуга',s.n],['Когда',`${d.l}, ${st.t}`],['К оплате',`${s.p} ₽`]]};
+ bk.text=`Новая запись № ${bk.no}\n${bk.rows.map(r=>r.join(': ')).join('\n')}\nКлиент: ${name}\nТелефон: ${bk.phone}`;
+ send(bk);
+});
+$('#tkw').addEventListener('click',e=>{
+ if(e.target.id!=='again')return;
+ st.m=st.s=st.d=st.t=null;
+ $('#bf').reset();$('#tkw').hidden=true;$('#bf').hidden=false;
+ times();sum();
+ $('#book').scrollIntoView({behavior:reduce?'auto':'smooth'});
+ if(window.ScrollTrigger)ScrollTrigger.refresh();
+});
+times();sum();
+
+/* анимация */
+if(g&&window.ScrollTrigger&&!reduce){
+ g.registerPlugin(ScrollTrigger);
+ g.timeline({defaults:{ease:'power4.out'}})
+  .from('.hd',{yPercent:-100,duration:.6})
+  .from('.pole',{xPercent:100,duration:.9},.1)
+  .from('.ch',{yPercent:110,duration:.9,stagger:.08},.25)
+  .from('.addr,.hs>*',{y:24,opacity:0,duration:.7,stagger:.1},.7);
+ g.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.2}});
+ g.set('.cell',{opacity:0,y:70});
+ ScrollTrigger.batch('.cell',{start:'top 88%',once:true,
+  onEnter:b=>g.to(b,{opacity:1,y:0,duration:.8,stagger:.14,ease:'power3.out'})});
+ if(document.fonts)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
+/* магнитные кнопки (только мышь) */
+if(g&&!reduce&&matchMedia('(hover:hover)').matches){
+ document.querySelectorAll('.mag').forEach(b=>{
+  const x=g.quickTo(b,'x',{duration:.4,ease:'power3'}),y=g.quickTo(b,'y',{duration:.4,ease:'power3'});
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.22);y((e.clientY-r.top-r.height/2)*.3)});
+  b.addEventListener('pointerleave',()=>{x(0);y(0)});
+ });
+}
+})();
+</script>
+</body>
+</html>
