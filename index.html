@@ -7,7 +7,6 @@
 <title>Лезвие — барбершоп с онлайн-записью</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#121212;--con:#b3b0a7;--pl:#e6e3da;--red:#d4261a;--blu:#1d3c8c;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -177,12 +176,10 @@ footer p,footer a{font-size:20px;font-weight:600}
   <p class="fine">Отмена и перенос записи — по телефону, не позднее чем за 2 часа.</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 (()=>{
 const $=(s,r=document)=>r.querySelector(s);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,g=window.gsap;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let g=null;
 const pad=n=>String(n).padStart(2,'0');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const M=[
@@ -211,7 +208,7 @@ function isBusy(t){
  return false}
 
 /* доставка заявок: заполните CONFIG, и заявки будут приходить в Telegram (и на почту) */
-const CONFIG={9065432333:AAFiBK-yFRplVs3wUvqL9ddsQb4rf9PI4xE:'',ID: 5500960957:'',formKey:'',phone:'+7 900 000-13-13'};
+const CONFIG={tgToken:'',tgChat:'',formKey:'',phone:'+7 900 000-13-13'};
 const OUT='lezvie-outbox';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const post=async(url,body)=>{
@@ -343,8 +340,10 @@ $('#tkw').addEventListener('click',e=>{
 });
 times();sum();
 
-/* анимация */
-if(g&&window.ScrollTrigger&&!reduce){
+/* анимация: запускается, только если GSAP успел загрузиться */
+function motion(){
+g=window.gsap;
+if(!reduce){
  g.registerPlugin(ScrollTrigger);
  g.timeline({defaults:{ease:'power4.out'}})
   .from('.hd',{yPercent:-100,duration:.6})
@@ -358,12 +357,24 @@ if(g&&window.ScrollTrigger&&!reduce){
  if(document.fonts)document.fonts.ready.then(()=>ScrollTrigger.refresh());
 }
 /* магнитные кнопки (только мышь) */
-if(g&&!reduce&&matchMedia('(hover:hover)').matches){
+if(!reduce&&matchMedia('(hover:hover)').matches){
  document.querySelectorAll('.mag').forEach(b=>{
   const x=g.quickTo(b,'x',{duration:.4,ease:'power3'}),y=g.quickTo(b,'y',{duration:.4,ease:'power3'});
   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.22);y((e.clientY-r.top-r.height/2)*.3)});
   b.addEventListener('pointerleave',()=>{x(0);y(0)});
  });
+}
+}
+
+/* шрифты и GSAP грузятся фоном: если CDN недоступен или медленный, сайт всё равно работает, просто без анимации */
+const addEl=(tag,attrs)=>new Promise((res,rej)=>{const e=document.createElement(tag);Object.assign(e,attrs);e.onload=res;e.onerror=rej;document.head.appendChild(e)});
+addEl('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap'}).catch(()=>{});
+if(!reduce){
+ const lib=u=>addEl('script',{src:u});
+ Promise.race([
+  lib('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(()=>lib('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js')),
+  new Promise((_,rej)=>setTimeout(rej,2500))
+ ]).then(()=>{if(window.gsap&&window.ScrollTrigger)motion()}).catch(()=>{});
 }
 })();
 </script>
